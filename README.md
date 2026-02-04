@@ -3,7 +3,7 @@
     <h1>drawDB-pro</h1>
 </div>
 
-<h3 align="center">基于DrawDB基础行修改的，免费、简单、直观的数据库架构编辑器和 SQL 生成器。</h3>
+<h3 align="center">基于DrawDB基础上修改的，免费、简单、直观的数据库架构编辑器和 SQL 生成器。</h3>
 
 
 <h3 align="center"><img width="700" style="border-radius:5px;" alt="demo" src="drawDB-pro.png"></h3>
@@ -15,7 +15,7 @@ DrawDB-pro 是基于DrawDB进行了一些修改的版本，DrawDB是一款强大
 ### 本地开发
 
 ```bash
-git clone https://github.com/drawdb-io/drawdb
+git clone git@github.com:huangbh2020/drawDB-pro.git
 cd drawdb
 npm install
 npm run dev
@@ -24,7 +24,7 @@ npm run dev
 ### 构建
 
 ```bash
-git clone https://github.com/drawdb-io/drawdb
+git clone git@github.com:huangbh2020/drawDB-pro.git
 cd drawdb
 npm install
 npm run build
@@ -155,6 +155,18 @@ docker run -p 3000:80 drawdb
 **涉及文件：**
 - `src/i18n/locales/zh.js`
 - `src/i18n/locales/en.js`
+
+### 11. 表字段编辑方式优化
+
+| 修改前 | 修改后 |
+|--------|--------|
+| 需要点击"更多"按钮才能展开编辑字段的其他属性 | 直接在右侧侧边栏点击字段即可展开，直接可以修改全部属性（名称、类型、默认值、注释等） |
+
+**涉及文件：**
+- `src/components/EditorSidePanel/TablesTab/TableFieldExpanded.jsx` - 新建组件
+- `src/context/TableEditorContext.jsx` - 新建上下文
+- `src/hooks/useTableEditor.js` - 新建 Hook
+- `src/components/EditorSidePanel/TablesTab/TableInfo.jsx` - 集成展开式字段编辑
 
 ---
 
